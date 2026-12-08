@@ -2,7 +2,7 @@
 (()=>{
   const script=document.currentScript;
   const root=new URL("../../",script.src);
-  const links=[["Goals","#goals"],["Ideas","#ideas"],["News","https://eurosunday.lovable.app/"],["Events","https://european-startup-events.sites.deploybase.eu/"],["Community","#community"],["Capital","#capital"]];
+  const links=[["Objectives","objectives/"],["Ideas","#ideas"],["News","https://eurosunday.lovable.app/"],["Events","https://european-startup-events.sites.deploybase.eu/"],["Community","#community"],["Capital","#capital"]];
   const resolve=href=>new URL(href,root).href;
   const css=`
   :host{display:block;color:#191919;font:500 14px "Funnel Sans",Arial,sans-serif;--pe-line:#d6d6d6}
