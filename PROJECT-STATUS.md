@@ -47,6 +47,13 @@ These are code baselines, not a claim that the corresponding revisions are deplo
 
 `/objectives/` is the canonical route. `/goals/` redirects to it, preserving query/hash.
 
+### Editorial library — planned (9 December 2026)
+
+- The internal **Prompting Europe — Ideas Masterlist** in the PE Drive is the editorial source of truth (91 items; P0 Signature 8, P1 Core 29, P2 Expansion 47, P3 Archive 7). The owner’s selection remains separate from AI priorities. Launch plan and editorial rules are recorded there; no editorial selection is yet approved for publication.
+- Proposed pre-launch library: 8 signature articles, 15 additional core pieces including the mission, News/Events concept stories linked to their existing products, and an International Tech Talent rollout concept subject to evidence. Keep ideas/principles, solutions, realised initiatives/cases and Work with us offers distinct. FundFest/QSR and expansion belong to a coherent case; LETS is historical, SfE contribution must be attributed, Hyperaccelerator is part of the PE scaling infrastructure.
+- Owner requires a consistent **FIRST DOCUMENTED · [date or period]** label on tiles and pages. The earliest evidenced substantive documentation leads; actual publication timestamp remains separate. No “Further developed” label, invented dates or backdating. Chronological library defaults to oldest-first with signature ideas featured separately. Verify dated original passages, attribution, facts, image permissions and links before release; source-file dates alone do not prove when a passage was written.
+- 68 items have a working date or source period; many still need primary-source/revision verification (23 currently undated). Keep site hidden/unlaunched until the substantial library is ready and owner authorises publication. Existing brand/navigation retained. No website code, hosting or deployment changed in this editorial planning step.
+
 ### Brand assets
 
 - `assets/brand/`: original logo, European skyline, ecosystem illustration and rocket-city artwork; `european-skyline-signed.svg` embeds the original skyline and logo for desktop display and standalone reuse. Original assets are unchanged.
