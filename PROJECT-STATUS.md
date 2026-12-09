@@ -1,0 +1,131 @@
+# Prompting Europe — Project status
+
+**Baseline:** 9 December 2026  
+**Purpose:** Maintain a durable, version-controlled record of the constellation's architecture, decisions, operational status and next steps. Update this document as material work is completed.
+
+Status labels: **Verified in repository**, **Reported implemented**, **Live verified**, **Open / unverified**. A commit is not proof of a deployment, and a deployment is not proof of functional testing.
+
+## 1. Vision and product architecture
+
+Prompting Europe brings together ideas, initiatives and investments to enable Trillion Euro Companies in Europe.
+
+Mission: **10 trillion-euro companies in 10 years**.
+
+The constellation should feel like one coherent product family, using a common identity and navigation while preserving the distinct functionality of each application. Prefer European providers and open standards where practical.
+
+| Product | Source | Branch / platform | Current working URL |
+| --- | --- | --- | --- |
+| Prompting Europe | [prompting-europe](https://github.com/lucienburm13/prompting-europe) | `main` | [Deploybase](https://prompting-europe.sites.deploybase.eu/) |
+| European Startup Ecosystem Events | [european-startup-events](https://github.com/lucienburm13/european-startup-events) | `site-v0.1` for website; `main` for backend and scheduled snapshot workflow | [Deploybase](https://european-startup-events.sites.deploybase.eu/) |
+| European Startup Ecosystem News / EuroSUNday | Lovable | Lovable project; no separate connected GitHub repository identified | [Current known URL](https://eurosunday.lovable.app/) |
+
+The URLs above are known working-environment addresses from the project configuration; the exact deployed versions have not yet been independently verified in this audit.
+
+## 2. Verified source-code baseline
+
+| Repository / branch | Last verified application-code commit | Date (UTC) | Change |
+| --- | --- | --- | --- |
+| Prompting Europe / main | [c54ebfcbd9](https://github.com/lucienburm13/prompting-europe/commit/c54ebfcbd9747acfe6be81dffc343fafb1310096) | 2026-12-08 11:58:52 | Raised homepage hero logo; renamed Goals to Objectives across navigation and shared embed |
+| Events / site-v0.1 | [dee869056a](https://github.com/lucienburm13/european-startup-events/commit/dee869056adb58919980432f34e3f78566afab54) | 2026-12-08 11:59:07 | Renamed shared Goals navigation to Objectives |
+| Events / main | [113cd943d4](https://github.com/lucienburm13/european-startup-events/commit/113cd943d4144b4250d68650a0efa33aa34bbf5e) | 2026-09-29 20:25:01 | Restored main README before Tally webhook changes |
+
+These are code baselines, not a claim that the corresponding revisions are deployed. Documentation-only commits do not change this application-code baseline.
+
+## 3. Prompting Europe website
+
+**Verified in repository.** Static HTML/CSS/JavaScript website.
+
+- Homepage: original illustrated European skyline, headline, mission, product constellation, initiatives and team.
+- Objectives: original objectives framework, European and US benchmarks, progression from unicorns to trillion-euro companies. Retain the distinction between private-company USD valuation tiers and public/private EUR trillion-company targets. Some original measures still need denominator/source confirmation; do not present unknown values as verified facts.
+- News: European Startup Ecosystem News (EuroSUNday).
+- Events: European Startup Ecosystem Events.
+- Community: FundFest, Quarterly Startup Report, local European hubs and online community.
+- Capital: The One Trillion Euro Fund concept; not an established fund or investment offering.
+- Ideas: thought leadership and initiatives, including “Crippling our champions”.
+- Work with us: consultancy, research, programs, venture development, workshops and partnerships.
+- Team: Lucien Burm, Johan Schaap, Friso Schmid and Jasper Verbeek.
+
+`/objectives/` is the canonical route. `/goals/` redirects to it, preserving query/hash.
+
+### Brand assets
+
+- `assets/brand/`: original logo, European skyline, ecosystem illustration and rocket-city artwork.
+- `assets/cities/`: eight reusable city/hub illustrations.
+- `assets/shared/`: shared header components.
+
+Preserve original illustrations, proportions and established typography. Reuse these assets rather than recreating the identity unnecessarily.
+
+## 4. Shared navigation and cross-product integration
+
+**Verified in repository:** canonical navigation order is Objectives, News, Events, Community, Capital, Ideas; Work with us is a separate CTA. The logo links to the Prompting Europe home page.
+
+Shared source files:
+
+- `assets/shared/header-template.html`
+- `assets/shared/header.css`
+- `assets/shared/header.js`
+- `assets/shared/embed.js`
+- `assets/shared/README.md`
+
+The external application embed is documented at:
+`https://prompting-europe.sites.deploybase.eu/assets/shared/embed.js?v=4`
+
+The Events site uses matching local markup and styling. Keep it aligned with the canonical design without removing its product-specific controls.
+
+**News — reported implemented by project owner on 9 December:** shared navigation integration and initiative attribution have been implemented in Lovable. The exact deployed revision was not independently inspected. One remaining link appears to point to a general URL rather than the intended temporary working URL; verify the exact link, its intended destination and the other navigation targets before changing anything. Use the same working-environment link behavior as Prompting Europe and Events. Do not guess or replace working links indiscriminately.
+
+## 5. Events product and data infrastructure
+
+**Verified in repository.** Google Sheets master is the single source of truth. Native Google Calendars provide public subscription feeds. GitHub ICS files remain fallback exports.
+
+The four mutually exclusive editorial calendars are Main, Additional, Policy and Ecosystem. `Organised by` is a separate organiser-type field, not a sponsorship flag.
+
+Publishing architecture:
+
+1. Discovery and verified corrections update the master sheet.
+2. Daily Google Apps Script reconciles master IDs into native calendars using managed event tags and safety guards.
+3. Scheduled GitHub Actions on `main` fetch the read-only master feed, validate the snapshot, refresh the location cache, and commit changed generated data to `site-v0.1`.
+4. The static website reads the generated snapshot.
+5. The website is hosted separately on Deploybase; exact branch/deployment mapping still requires live verification.
+
+**Snapshot at baseline:** `site/public/events.json`, generated 2026-12-01 11:47 UTC; 249 events (Main 59, Additional 144, Policy 29, Ecosystem 17). This is a repository snapshot, not an independently verified count in the live master or live website.
+
+**CI evidence:** [Scheduled website snapshot sync on 9 December 2026](https://github.com/lucienburm13/european-startup-events/actions/runs/48237957397) succeeded. [Website validation on 8 December 2026](https://github.com/lucienburm13/european-startup-events/actions/runs/48055030617) succeeded. The sync is scheduled hourly, subject to GitHub Actions scheduling. Successful CI does not establish that the hosting service deployed the latest revision.
+
+Preserve search, filters, hub and URL routing, list/calendar/map views, mobile interactions, calendar subscriptions, submissions and the European Stack Index. The frontend is deliberately dependency-light. MapLibre and OpenFreeMap provide mapping; Tally handles submission intake. The current stack configuration identifies Deploybase / Scaleway / Bunny.net for delivery. Plausible is marked planned, not confirmed active.
+
+### Submission review
+
+Tally writes to a separate Submissions queue. The `site-v0.1` branch contains an event-driven Tally webhook and deferred Apps Script review implementation using the OpenAI Responses API and web research. It prepares AI review and proposed fields. The live Tally/Apps Script deployment and configuration have not been independently verified in this audit. The `main` branch was restored to its earlier Apps Script version; do not assume the two branches contain identical backend code.
+
+The human decision gate is mandatory. Automated enrichment must not set the human Decision, assign a Master ID, confirm a match without human approval, edit Events, or publish directly. Keep formulas, stable event IDs, duplicate checks and audit trails intact.
+
+## 6. Open work and verification checklist
+
+| Priority | Item | Status / next action |
+| --- | --- | --- |
+| 1 | Deployment reconciliation | Compare actual Deploybase project configuration, source branch, deployed revision and public rendering with the verified repositories. Deploybase account access was not available during this baseline audit. |
+| 1 | News link alignment | Lovable navigation implemented per owner. Identify the general URL that needs the temporary working URL, verify its destination, then make the smallest authorised correction. |
+| 2 | Cross-site navigation consistency | Check each navigation target, logo link, active state and mobile menu across all three products. Compare desktop and mobile layouts. |
+| 2 | Homepage hero treatment | Verified source still displays a separate large hero logo. A subtle signature was discussed; no decision to implement it is recorded here. Confirm the desired treatment before modifying artwork or code. |
+| 2 | Events operational integrity | Confirm live source-of-truth feed, current website snapshot, calendar reconciliation and Tally review configuration when investigating related functionality. |
+| 3 | Objectives content quality | Continue validating benchmark comparability, definitions, source dates and unresolved original measures. |
+
+No deployment, redesign or data migration is authorised by this checklist alone.
+
+## 7. Maintenance protocol
+
+Update this file after each material change or verified operational milestone:
+
+- Date and concise change description.
+- Repository, branch, relevant files and code commit SHA.
+- Deployment target and deployed revision, if verified.
+- What was actually tested, including relevant desktop/mobile or workflow checks.
+- Decisions, unresolved dependencies and next action.
+- Explicit distinction between proposed, implemented, committed, deployed and tested.
+
+Keep the current status concise and retain important decisions. Read this file and inspect the relevant current code before restarting work in a new session. Do not infer completion from an old conversation or from a successful commit alone. Do not record credentials, tokens, private correspondence or unnecessary private data here.
+
+## 8. Status history
+
+- **2026-12-09:** Initial status baseline reconstructed from both GitHub repositories, branch histories, shared component files, Events configuration, snapshot and Actions results. Owner confirmed the Lovable integration; temporary working URL alignment remains to be verified. No application code or hosting configuration changed as part of this documentation baseline.
