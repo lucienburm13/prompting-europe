@@ -25,7 +25,7 @@ The URLs above are known working-environment addresses from the project configur
 
 | Repository / branch | Last verified application-code commit | Date (UTC) | Change |
 | --- | --- | --- | --- |
-| Prompting Europe / main | [c54ebfcbd9](https://github.com/lucienburm13/prompting-europe/commit/c54ebfcbd9747acfe6be81dffc343fafb1310096) | 2026-12-08 11:58:52 | Raised homepage hero logo; renamed Goals to Objectives across navigation and shared embed |
+| Prompting Europe / main | [b1365b0e17](https://github.com/lucienburm13/prompting-europe/commit/b1365b0e172355c192003787ca37d1023cb8dd1d) | 2026-12-09 14:08:18 | Replaced central hero logo with subtle bottom-right signature; added standalone signed skyline |
 | Events / site-v0.1 | [dee869056a](https://github.com/lucienburm13/european-startup-events/commit/dee869056adb58919980432f34e3f78566afab54) | 2026-12-08 11:59:07 | Renamed shared Goals navigation to Objectives |
 | Events / main | [113cd943d4](https://github.com/lucienburm13/european-startup-events/commit/113cd943d4144b4250d68650a0efa33aa34bbf5e) | 2026-09-29 20:25:01 | Restored main README before Tally webhook changes |
 
@@ -49,7 +49,7 @@ These are code baselines, not a claim that the corresponding revisions are deplo
 
 ### Brand assets
 
-- `assets/brand/`: original logo, European skyline, ecosystem illustration and rocket-city artwork.
+- `assets/brand/`: original logo, European skyline, ecosystem illustration and rocket-city artwork; `european-skyline-signed.svg` embeds the original skyline and logo for desktop display and standalone reuse. Original assets are unchanged.
 - `assets/cities/`: eight reusable city/hub illustrations.
 - `assets/shared/`: shared header components.
 
@@ -107,7 +107,7 @@ The human decision gate is mandatory. Automated enrichment must not set the huma
 | 1 | Deployment reconciliation | Compare actual Deploybase project configuration, source branch, deployed revision and public rendering with the verified repositories. Deploybase account access was not available during this baseline audit. |
 | 1 | News link alignment | Lovable navigation implemented per owner. Identify the general URL that needs the temporary working URL, verify its destination, then make the smallest authorised correction. |
 | 2 | Cross-site navigation consistency | Check each navigation target, logo link, active state and mobile menu across all three products. Compare desktop and mobile layouts. |
-| 2 | Homepage hero treatment | Verified source still displays a separate large hero logo. A subtle signature was discussed; no decision to implement it is recorded here. Confirm the desired treatment before modifying artwork or code. |
+| 2 | Homepage hero treatment | Implemented and committed; original artwork preserved. Desktop uses self-contained signed SVG; under 1000px, responsive CSS overlay (18px right, 14px bottom) avoids cropping. Source checks passed; live Deploybase and desktop/mobile visual checks remain open. |
 | 2 | Events operational integrity | Confirm live source-of-truth feed, current website snapshot, calendar reconciliation and Tally review configuration when investigating related functionality. |
 | 3 | Objectives content quality | Continue validating benchmark comparability, definitions, source dates and unresolved original measures. |
 
@@ -129,3 +129,4 @@ Keep the current status concise and retain important decisions. Read this file a
 ## 8. Status history
 
 - **2026-12-09:** Initial status baseline reconstructed from both GitHub repositories, branch histories, shared component files, Events configuration, snapshot and Actions results. Owner confirmed the Lovable integration; temporary working URL alignment remains to be verified. No application code or hosting configuration changed as part of this documentation baseline.
+- **2026-12-09:** Owner authorised the homepage hero signature. Implemented in `index.html` and `assets/brand/european-skyline-signed.svg` on `main` ([b1365b0e17](https://github.com/lucienburm13/prompting-europe/commit/b1365b0e172355c192003787ca37d1023cb8dd1d)). The desktop derivative embeds the exact original image and logo (200px wide at full 2048px asset size, 82% opacity); smaller screens use the same logo as an overlay so it is not lost when the illustration is cropped. Repository readback verified both changed paths, original asset hashes, embedded source bytes, removal of old central positioning and responsive source/overlay rules. Browser rendering was not completed; public Deploybase URL was unreachable from the available web/runtime tools. Deployment and visual desktop/mobile checks remain unverified. No other product or hosting configuration changed.
