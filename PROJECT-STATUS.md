@@ -141,6 +141,10 @@ These are code baselines, not a claim that the corresponding revisions are deplo
 - Owner approved the first proposed English introduction, explaining that ideas can start small, evolve and connect into initiatives, solutions or new industries. Added the exact approved two-paragraph text under the subheading "Living ideas", below the existing Ideas headline and mission line and above the article library.
 - **Pushed and verified:** [add8213dd7](https://github.com/lucienburm13/prompting-europe/commit/add8213dd79a737687914732cee6c12b58c5e110). Only the Ideas index introduction and scoped responsive styling changed; article text, chronology, metadata and images preserved. Technical renderer updated and tested on editorial-cms ([ed6f4d1ca7](https://github.com/lucienburm13/prompting-europe/commit/ed6f4d1ca71df9f56abf46a46b3400f3aba7c741)). Existing installed Apps Script still needs updating; actual hosting refresh/browser rendering independently unverified.
 
+### Living ideas — closing line (10 December 2026)
+
+- Owner approved the exact final sentence: "This is how we are Prompting Europe." Added as the final paragraph of the existing Living ideas introduction, preserving both original paragraphs and all other page content. Pushed to main ([2a210d7423](https://github.com/lucienburm13/prompting-europe/commit/2a210d7423f08e8859ee38a4e18d1824ad186bf4)); generator updated and tested ([9114dd6f2f](https://github.com/lucienburm13/prompting-europe/commit/9114dd6f2fbff480f0e9e93806f540625beec118)). Both files verified by readback. Live hosting refresh not independently verified; installed Apps Script still uses its older copied code.
+
 ### Brand assets
 
 - `assets/brand/`: original logo, European skyline, ecosystem illustration and rocket-city artwork; `european-skyline-signed.svg` embeds the original skyline and logo for desktop display and standalone reuse. Original assets are unchanged.
