@@ -136,6 +136,11 @@ These are code baselines, not a claim that the corresponding revisions are deplo
 - Owner requested generalising the English article beyond the Netherlands. Canonical #88 Google Doc and `ideas/mobility-convergence/index.html` revised: European industrial mission, common architecture and interoperable demonstrators across different regional settings, with global markets as the ambition. The Netherlands remains one possible demonstration environment rather than the intended sole beneficiary. Original Dutch industrial vision preserved as source; original technical objectives, concept illustration, caption, tile thesis and First documented / Last contribution dates unchanged. No new factual claims of established programmes or partners.
 - **Pushed and verified:** [088ee0dd59](https://github.com/lucienburm13/prompting-europe/commit/088ee0dd59218d3d7146fc3935a2058565b1664c). Five scoped replacements; full Doc text readback and native image identity checked; website file readback identical to intended change. No other website pages modified. Hosting refresh independently unverified.
 
+### Living ideas — library introduction (10 December 2026)
+
+- Owner approved the first proposed English introduction, explaining that ideas can start small, evolve and connect into initiatives, solutions or new industries. Added the exact approved two-paragraph text under the subheading "Living ideas", below the existing Ideas headline and mission line and above the article library.
+- **Pushed and verified:** [add8213dd7](https://github.com/lucienburm13/prompting-europe/commit/add8213dd79a737687914732cee6c12b58c5e110). Only the Ideas index introduction and scoped responsive styling changed; article text, chronology, metadata and images preserved. Technical renderer updated and tested on editorial-cms ([ed6f4d1ca7](https://github.com/lucienburm13/prompting-europe/commit/ed6f4d1ca71df9f56abf46a46b3400f3aba7c741)). Existing installed Apps Script still needs updating; actual hosting refresh/browser rendering independently unverified.
+
 ### Brand assets
 
 - `assets/brand/`: original logo, European skyline, ecosystem illustration and rocket-city artwork; `european-skyline-signed.svg` embeds the original skyline and logo for desktop display and standalone reuse. Original assets are unchanged.
