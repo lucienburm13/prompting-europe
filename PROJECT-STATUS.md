@@ -172,6 +172,8 @@ The Events site uses matching local markup and styling. Keep it aligned with the
 
 **News — reported implemented by project owner on 9 December:** shared navigation integration and initiative attribution have been implemented in Lovable. The exact deployed revision was not independently inspected. One remaining link appears to point to a general URL rather than the intended temporary working URL; verify the exact link, its intended destination and the other navigation targets before changing anything. Use the same working-environment link behavior as Prompting Europe and Events. Do not guess or replace working links indiscriminately.
 
+**10 December 2026 — Events return navigation:** owner reported that the logo pointed to the wrong main URL. Corrected the logo and the nine other Prompting Europe links in desktop/mobile navigation and Work with us from the old `sites.deploybase.eu` host to the owner-confirmed working host `https://prompting-europe.on.deploybase.dev/`, preserving all paths. Only `site/index.html` changed on Events branch `site-v0.1`; [commit 2f18be930f](https://github.com/lucienburm13/european-startup-events/commit/2f18be930f12a92e3172f4f48031f66031bd129f). Verified full file readback; app/config contain no overriding PE links. News and Events destinations unchanged. Live destination and Deploybase refresh remain independently unverified (browser lookup failed). No changes to Events data or backend.
+
 ## 5. Events product and data infrastructure
 
 **Verified in repository.** Google Sheets master is the single source of truth. Native Google Calendars provide public subscription feeds. GitHub ICS files remain fallback exports.
